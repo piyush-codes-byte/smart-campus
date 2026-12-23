@@ -1,0 +1,377 @@
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: aliceblue;
+    line-height: 1.6;
+}
+
+/* ===== Header & Navigation ===== */
+header {
+    background: midnightblue;
+    color: #fff;
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px gray;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 8px 4px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+nav a:hover,
+nav a.on {
+    background: steelblue;
+}
+
+/* ===== Hero ===== */
+.hero {
+    background: linear-gradient(120deg, midnightblue, steelblue);
+    color: #fff;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin: 0 auto 25px;
+    max-width: 700px;
+}
+
+/* ===== Buttons ===== */
+.button {
+    display: inline-block;
+    background: deepskyblue;
+    padding: 14px 28px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.button:hover {
+    background: dodgerblue;
+}
+
+button {
+    padding: 13px 20px;
+    background: midnightblue;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: steelblue;
+}
+
+.gray {
+    background: slategray;
+}
+
+.green {
+    background: seagreen;
+}
+
+/* ===== Sections & Headings ===== */
+section {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: midnightblue;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.sub {
+    color: dimgray;
+    margin-bottom: 22px;
+}
+
+/* ===== Search Row ===== */
+.row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 auto 15px;
+}
+
+.row input {
+    flex: 1;
+    min-width: 260px;
+    max-width: 500px;
+    padding: 14px 16px;
+    border: 2px solid steelblue;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#searchResult {
+    margin: 20px auto 0;
+    max-width: 750px;
+    text-align: left;
+}
+
+/* ===== Chips, Filters & Floor Tabs ===== */
+.chip,
+.filter-btn,
+.floor-tab {
+    background: #fff;
+    color: midnightblue;
+    border: 2px solid steelblue;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.chip:hover,
+.filter-btn.active,
+.filter-btn:hover,
+.floor-tab.active,
+.floor-tab:hover {
+    background: midnightblue;
+    color: #fff;
+}
+
+.floor-tab {
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 15px;
+}
+
+.floor-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+/* ===== Map ===== */
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+#liveMap {
+    height: 450px;
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    border: 3px solid midnightblue;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+.pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: bold;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px #000;
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+}
+
+/* ===== Grid & Cards ===== */
+.grid {
+    background: honeydew;
+    border: 2px solid darkseagreen;
+    border-radius: 12px;
+    max-width: 1100px;
+    margin: auto auto 25px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    display: block;
+    text-decoration: none;
+    padding: 20px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+    background: steelblue;
+    color: #fff;
+}
+
+.card.facility {
+    background: #fff;
+    color: midnightblue;
+    border: 2px solid lightsteelblue;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    background: midnightblue;
+    color: #fff;
+}
+
+.card.facility:hover {
+    background: lightcyan;
+    color: midnightblue;
+}
+
+.card small {
+    display: block;
+    font-weight: normal;
+    color: #fff;
+}
+
+.selected {
+    outline: 4px solid gold;
+    transform: scale(1.03);
+}
+
+/* ===== Info Boxes ===== */
+#buildingInfo,
+.box {
+    background: #fff;
+    padding: 28px;
+    margin: auto;
+    max-width: 800px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px lightgray;
+    text-align: left;
+}
+
+#buildingInfo h3 {
+    color: midnightblue;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.badge {
+    display: inline-block;
+    background: lightcyan;
+    color: midnightblue;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid steelblue;
+}
+
+.direction-box {
+    background: ivory;
+    border-left: 4px solid orange;
+    padding: 12px 15px;
+    margin: 15px 0;
+    border-radius: 6px;
+}
+
+.box p,
+.box li {
+    color: dimgray;
+    margin-bottom: 8px;
+}
+
+.box ol {
+    padding-left: 20px;
+}
+
+/* ===== Room Cards ===== */
+.room-card {
+    background: aliceblue;
+    margin: 12px 0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border-left: 5px solid steelblue;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.room-card h4 {
+    color: midnightblue;
+    font-size: 18px;
+}
+
+.highlight-room {
+    background: lemonchiffon;
+    border-left-color: orange;
+}
+
+/* ===== Footer ===== */
+footer {
+    background: midnightblue;
+    color: #fff;
+    text-align: center;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    header {
+        position: static;
+        justify-content: center;
+    }
+
+    #liveMap {
+        height: 340px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 450px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

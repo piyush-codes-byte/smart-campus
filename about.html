@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus – Places & About</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🎓 SMART CAMPUS</div>
+  <nav><a href="index.html">Home</a><a href="map.html">Campus Map</a><a class="on" href="about.html">Places & About</a></nav>
+</header>
+
+<section id="places">
+  <h2>All Campus Places</h2>
+  <p class="sub">Tap any building or facility to see it on the map.</p>
+  <div class="grid" id="placesGrid"></div>
+</section>
+
+<section id="about">
+  <h2>About This Project</h2>
+  <div class="box">
+    <p>Smart College Campus Navigation System helps students, faculty, and visitors locate classrooms, laboratories, and facilities quickly using an interactive OpenStreetMap interface powered by Leaflet.js.</p>
+    <p><b>How to use it:</b></p>
+    <ol>
+      <li>Search for a room or place on the <a href="index.html">Home</a> page.</li>
+      <li>Open the <a href="map.html">Campus Map</a> to see pins, switch to satellite view, or find your live location.</li>
+      <li>Pick a building to browse its rooms floor by floor and read walking directions.</li>
+    </ol>
+    <p><b>Built with:</b> HTML5, CSS3, JavaScript and the Leaflet map library.</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Smart College Campus Navigation System</strong></p>
+  <p>Built with HTML5, CSS3, JavaScript & Leaflet Map API</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+$("placesGrid").innerHTML =
+  Object.entries(buildings).map(([n, b]) => `<a class="card" href="map.html?b=${n}">🏢 ${b.name}<small>${b.sub}</small></a>`).join("") +
+  Object.entries(facilities).map(([name, f]) => `<a class="card facility" href="map.html?f=${encodeURIComponent(name)}">${f.icon}<br>${name}</a>`).join("");
+</script>
+</body>
+</html>

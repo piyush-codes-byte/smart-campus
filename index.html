@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus – Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🎓 SMART CAMPUS</div>
+  <nav><a class="on" href="index.html">Home</a><a href="map.html">Campus Map</a><a href="about.html">Places & About</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Smart College Campus Navigation</h1>
+  <p>Find classrooms, laboratories, departments, and campus facilities with interactive map pins and floor-by-floor guides.</p>
+  <a href="map.html" class="button">Open Interactive Map</a>
+</section>
+
+<section>
+  <h2>Find Any Room or Building</h2>
+  <p class="sub">Type a room number, lab name, or department for instant results.</p>
+  <div class="row">
+    <input id="searchInput" type="search" placeholder="Search a room, lab or place (e.g. 6104L, Library)" oninput="searchLocation()">
+  </div>
+  <div class="row"><b>Quick Search:</b>
+    <button class="chip" onclick="quickSearch('6104L')">6104L</button>
+    <button class="chip" onclick="quickSearch('Computer Lab')">Computer Lab</button>
+    <button class="chip" onclick="quickSearch('Workshop')">Workshop</button>
+    <button class="chip" onclick="quickSearch('Library')">Library</button>
+    <button class="chip" onclick="quickSearch('Canteen')">Canteen</button>
+  </div>
+  <div id="searchResult"></div>
+</section>
+
+<section>
+  <h2>Explore</h2>
+  <div class="grid">
+    <a class="card" href="map.html">🗺<br>Campus Map<small>Pins, floors and walking directions</small></a>
+    <a class="card" href="about.html#places">📍<br>All Places<small>Every building and facility</small></a>
+    <a class="card" href="about.html#about">ℹ️<br>About<small>How to use this site</small></a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Smart College Campus Navigation System</strong></p>
+  <p>Built with HTML5, CSS3, JavaScript & Leaflet Map API</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+function quickSearch(term) { $("searchInput").value = term; searchLocation(); }
+
+function searchLocation() {
+  const q = $("searchInput").value.trim().toLowerCase(), out = $("searchResult");
+  if (!q) return out.innerHTML = "";
+  const hits = [];
+  for (const [n, b] of Object.entries(buildings)) {
+    if (`${b.name} building ${n}`.toLowerCase().includes(q)) hits.push({type: "Building", name: b.name, url: `map.html?b=${n}`});
+    for (const [floor, rooms] of Object.entries(b.floors))
+      for (const [num, name, type] of rooms)
+        if (`${num} ${name} ${type} ${b.name} ${floor}`.toLowerCase().includes(q))
+          hits.push({type: "Room", name, num, floor, building: b.name, url: `map.html?b=${n}&floor=${encodeURIComponent(floor)}&room=${num}`});
+  }
+  for (const name in facilities) if (name.toLowerCase().includes(q)) hits.push({type: "Facility", name, url: `map.html?f=${encodeURIComponent(name)}`});
+
+  if (!hits.length) {
+    const safe = q.replace(/</g, "&lt;");
+    return out.innerHTML = `<p style="padding:12px;background:#fff;border-radius:8px">No matching building, room, or facility found for "<b>${safe}</b>".</p>`;
+  }
+  out.innerHTML = `<p style="margin-bottom:8px"><b>Found ${hits.length} result(s):</b></p>` + hits.map(h => `
+    <div class="room-card">
+      <div><h4>${h.name} ${h.num ? `(${h.num})` : ""}</h4>
+      <p>${h.type}${h.building ? " • " + h.building : ""}${h.floor ? " • " + h.floor : ""}</p></div>
+      <a class="button" href="${h.url}">Go to Location</a>
+    </div>`).join("");
+}
+</script>
+</body>
+</html>
